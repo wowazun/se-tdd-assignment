@@ -1,5 +1,8 @@
+from cache_manager.eviction.eviction_algorithm import EvictionAlgorithm
+
+
 class Cache:
-    def __init__(self, capacity, eviction_algorithm):
+    def __init__(self, capacity, eviction_algorithm: EvictionAlgorithm):
         self._data = {}
         self._capacity = capacity
         self._eviction_algorithm = eviction_algorithm
@@ -8,17 +11,18 @@ class Cache:
         if key not in self._data:
             return None
 
-        if self._eviction_algorithm == "LRU":
-            self._data[key] = self._data.pop(key)
+        self._eviction_algorithm.on_get(key)
 
         return self._data.get(key, None)
 
     def put(self, key, value):
-        if self._eviction_algorithm == "LRU":
-            if key in self._data:
-                self._data.pop(key)
+        if key in self._data:
+            self._eviction_algorithm.on_update(key)
+        else:
+            self._eviction_algorithm.on_add(key)
 
         if key not in self._data and len(self._data) >= self._capacity:
-            del self._data[next(iter(self._data))]
+            eviction_key = self._eviction_algorithm.evict()
+            del self._data[eviction_key]
 
         self._data[key] = value
