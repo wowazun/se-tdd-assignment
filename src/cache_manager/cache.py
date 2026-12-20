@@ -14,6 +14,10 @@ class Cache:
         return self._data.get(key, None)
 
     def put(self, key, value):
+        if self._eviction_algorithm == "LRU":
+            if key in self._data:
+                self._data.pop(key)
+
         if key not in self._data and len(self._data) >= self._capacity:
             del self._data[next(iter(self._data))]
 
