@@ -8,6 +8,6 @@ class Cache:
 
     def put(self, key, value):
         if key not in self._data and len(self._data) >= self._capacity:
-            return
+            del self._data[next(iter(self._data))]
 
         self._data[key] = value
