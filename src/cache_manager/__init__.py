@@ -41,3 +41,20 @@ class Cache:
         elif len(self._values) == self._capacity:
             del self._values[self._algorithm.victim(self._values)]
         self._values[key] = value
+
+
+class SIEVE(EvictionAlgorithm):
+    def __init__(self):
+        self._visited = set()
+        self._hand = 0
+
+    def access(self, entries, key):
+        self._visited.add(key)
+
+    def victim(self, entries):
+        keys = list(entries)
+        while keys[self._hand] in self._visited:
+            self._visited.remove(keys[self._hand])
+            self._hand += 1
+        # Deletion shifts the next candidate into the same position.
+        return keys[self._hand]

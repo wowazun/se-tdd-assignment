@@ -1,4 +1,4 @@
-from cache_manager import FIFO, LRU, Cache, EvictionAlgorithm
+from cache_manager import FIFO, LRU, SIEVE, Cache, EvictionAlgorithm
 
 
 def test_empty_cache():
@@ -66,3 +66,16 @@ def test_lru_update():
     cache.put("c", 3)
     assert cache.get("b") is None
     assert cache.get("a") == 4
+
+
+def test_sieve_read():
+    cache = Cache(3, SIEVE)
+    cache.put("a", 1)
+    cache.put("b", 2)
+    cache.put("c", 3)
+    cache.get("a")
+    cache.put("d", 4)
+    assert cache.get("b") is None
+    cache.put("e", 5)
+    assert cache.get("c") is None
+    assert cache.get("a") == 1
