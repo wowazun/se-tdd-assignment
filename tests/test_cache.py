@@ -3,3 +3,11 @@ from cache_manager import FIFO, Cache
 
 def test_empty_cache():
     assert Cache(2, FIFO).get("a") is None
+
+
+def test_independent_keys():
+    cache = Cache(2, FIFO)
+    cache.put("a", 1)
+    cache.put("b", 0)
+    assert cache.get("a") == 1
+    assert cache.get("b") == 0

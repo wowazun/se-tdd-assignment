@@ -4,7 +4,10 @@ class FIFO:
 
 class Cache:
     def __init__(self, capacity, algorithm):
-        pass
+        self._values = {}
 
     def get(self, key):
-        return None
+        return self._values.get(key)
+
+    def put(self, key, value):
+        self._values[key] = value
