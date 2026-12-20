@@ -14,3 +14,6 @@ dev = [
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "W", "UP"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
