@@ -6,4 +6,4 @@ class Cache:
         return self._cache.get(key, None)
 
     def put(self, key, value):
-        raise NotImplementedError()
+        self._cache[key] = value
