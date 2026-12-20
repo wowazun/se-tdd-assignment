@@ -13,6 +13,19 @@ def test_replace_oldest_when_over_capacity():
     assert cache.get("key4") == "value4"
 
 
+def test_replace_oldest_repeatedly_when_over_capacity():
+    cache = Cache(3)
+
+    for i in range(10):
+        cache.put(f"key{i}", f"value{i}")
+
+    for i in range(7):
+        assert cache.get(f"key{i}") is None
+
+    for i in range(7, 10):
+        assert cache.get(f"key{i}") == f"value{i}"
+
+
 def test_overwrite_not_change_eviction_order():
     cache = Cache(3)
     cache.put("key1", "value1")
