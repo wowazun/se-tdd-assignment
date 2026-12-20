@@ -1,7 +1,11 @@
 from abc import ABC, abstractmethod
+from collections import OrderedDict
 
 
 class EvictionAlgorithm(ABC):
+    def access(self, entries, key):
+        """Record a hit if required by this policy."""
+
     @abstractmethod
     def victim(self, entries):
         """Return the key to remove from the nonempty cache."""
@@ -12,13 +16,23 @@ class FIFO(EvictionAlgorithm):
         return next(iter(entries))
 
 
+class LRU(EvictionAlgorithm):
+    def access(self, entries, key):
+        entries.move_to_end(key)
+
+    def victim(self, entries):
+        return next(iter(entries))
+
+
 class Cache:
     def __init__(self, capacity, algorithm):
-        self._values = {}
+        self._values = OrderedDict()
         self._capacity = capacity
         self._algorithm = algorithm()
 
     def get(self, key):
+        if key in self._values:
+            self._algorithm.access(self._values, key)
         return self._values.get(key)
 
     def put(self, key, value):

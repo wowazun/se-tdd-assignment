@@ -1,4 +1,4 @@
-from cache_manager import FIFO, Cache, EvictionAlgorithm
+from cache_manager import FIFO, LRU, Cache, EvictionAlgorithm
 
 
 def test_empty_cache():
@@ -46,3 +46,13 @@ def test_custom_policy():
     cache.put("c", 3)
     assert cache.get("a") == 1
     assert cache.get("b") is None
+
+
+def test_lru_read():
+    cache = Cache(2, LRU)
+    cache.put("a", 1)
+    cache.put("b", 2)
+    cache.get("a")
+    cache.put("c", 3)
+    assert cache.get("b") is None
+    assert cache.get("a") == 1
