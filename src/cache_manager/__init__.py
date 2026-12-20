@@ -5,9 +5,12 @@ class FIFO:
 class Cache:
     def __init__(self, capacity, algorithm):
         self._values = {}
+        self._capacity = capacity
 
     def get(self, key):
         return self._values.get(key)
 
     def put(self, key, value):
+        if len(self._values) == self._capacity:
+            del self._values[next(iter(self._values))]
         self._values[key] = value

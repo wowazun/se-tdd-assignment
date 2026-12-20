@@ -11,3 +11,14 @@ def test_independent_keys():
     cache.put("b", 0)
     assert cache.get("a") == 1
     assert cache.get("b") == 0
+
+
+def test_fifo_read():
+    cache = Cache(2, FIFO)
+    cache.put("a", 1)
+    cache.put("b", 2)
+    cache.get("a")
+    cache.put("c", 3)
+    assert cache.get("a") is None
+    assert cache.get("b") == 2
+    assert cache.get("c") == 3
