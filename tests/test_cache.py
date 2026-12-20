@@ -108,3 +108,14 @@ def test_sieve_update():
 def test_nonpositive_capacity(capacity):
     with pytest.raises(ValueError):
         Cache(capacity, FIFO)
+
+
+def test_sieve_wrap_after_last_victim():
+    cache = Cache(2, SIEVE)
+    cache.put("a", 1)
+    cache.put("b", 2)
+    cache.get("a")
+    cache.put("c", 3)
+    cache.put("d", 4)
+    assert cache.get("a") is None
+    assert cache.get("c") == 3
