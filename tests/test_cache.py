@@ -56,3 +56,13 @@ def test_lru_read():
     cache.put("c", 3)
     assert cache.get("b") is None
     assert cache.get("a") == 1
+
+
+def test_lru_update():
+    cache = Cache(2, LRU)
+    cache.put("a", 1)
+    cache.put("b", 2)
+    cache.put("a", 4)
+    cache.put("c", 3)
+    assert cache.get("b") is None
+    assert cache.get("a") == 4

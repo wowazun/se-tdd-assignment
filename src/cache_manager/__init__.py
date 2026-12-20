@@ -36,6 +36,8 @@ class Cache:
         return self._values.get(key)
 
     def put(self, key, value):
-        if key not in self._values and len(self._values) == self._capacity:
+        if key in self._values:
+            self._algorithm.access(self._values, key)
+        elif len(self._values) == self._capacity:
             del self._values[self._algorithm.victim(self._values)]
         self._values[key] = value
