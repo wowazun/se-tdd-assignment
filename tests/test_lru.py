@@ -1,8 +1,10 @@
 from cache_manager.cache import Cache
+from cache_manager.eviction.lru import Lru
 
 
 def test_get_changes_eviction_order():
-    cache = Cache(3, "LRU")
+    lru = Lru()
+    cache = Cache(3, lru)
     cache.put("key1", "value1")
     cache.put("key2", "value2")
     cache.put("key3", "value3")
@@ -15,7 +17,8 @@ def test_get_changes_eviction_order():
 
 
 def test_put_changes_eviction_order():
-    cache = Cache(3, "LRU")
+    lru = Lru()
+    cache = Cache(3, lru)
     cache.put("key1", "value1")
     cache.put("key2", "value2")
     cache.put("key3", "value3")
@@ -27,7 +30,8 @@ def test_put_changes_eviction_order():
 
 
 def test_replace_repeatedly_when_over_capacity_by_lru():
-    cache = Cache(3, "LRU")
+    lru = Lru()
+    cache = Cache(3, lru)
 
     cache.put("key1", "value1")
     cache.put("key2", "value2")
@@ -45,7 +49,8 @@ def test_replace_repeatedly_when_over_capacity_by_lru():
 
 
 def test_orverwrite_changes_eviction_order():
-    cache = Cache(3, "LRU")
+    lru = Lru()
+    cache = Cache(3, lru)
     cache.put("key1", "value1")
     cache.put("key2", "value2")
     cache.put("key3", "value3")
