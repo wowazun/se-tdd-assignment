@@ -2,7 +2,7 @@ from cache_manager.cache import Cache
 
 
 def test_replace_oldest_when_over_capacity():
-    cache = Cache(3)
+    cache = Cache(3, "FIFO")
     cache.put("key1", "value1")
     cache.put("key2", "value2")
     cache.put("key3", "value3")
@@ -14,7 +14,7 @@ def test_replace_oldest_when_over_capacity():
 
 
 def test_replace_oldest_repeatedly_when_over_capacity():
-    cache = Cache(3)
+    cache = Cache(3, "FIFO")
 
     for i in range(10):
         cache.put(f"key{i}", f"value{i}")
@@ -27,7 +27,7 @@ def test_replace_oldest_repeatedly_when_over_capacity():
 
 
 def test_overwrite_not_change_eviction_order():
-    cache = Cache(3)
+    cache = Cache(3, "FIFO")
     cache.put("key1", "value1")
     cache.put("key2", "value2")
     cache.put("key3", "value3")
@@ -40,7 +40,7 @@ def test_overwrite_not_change_eviction_order():
 
 
 def test_not_change_eviction_order_when_getting():
-    cache = Cache(3)
+    cache = Cache(3, "FIFO")
     cache.put("key1", "value1")
     cache.put("key2", "value2")
     cache.put("key3", "value3")
