@@ -1,13 +1,13 @@
 class Cache:
     def __init__(self, capacity):
-        self._cache = {}
+        self._data = {}
         self._capacity = capacity
 
     def get(self, key):
-        return self._cache.get(key, None)
+        return self._data.get(key, None)
 
     def put(self, key, value):
-        if key not in self._cache and len(self._cache) >= self._capacity:
+        if key not in self._data and len(self._data) >= self._capacity:
             return
 
-        self._cache[key] = value
+        self._data[key] = value
