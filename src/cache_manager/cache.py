@@ -16,13 +16,13 @@ class Cache:
         return self._data.get(key, None)
 
     def put(self, key, value):
+        if key not in self._data and len(self._data) >= self._capacity:
+            eviction_key = self._eviction_algorithm.evict()
+            del self._data[eviction_key]
+
         if key in self._data:
             self._eviction_algorithm.on_update(key)
         else:
             self._eviction_algorithm.on_add(key)
-
-        if key not in self._data and len(self._data) >= self._capacity:
-            eviction_key = self._eviction_algorithm.evict()
-            del self._data[eviction_key]
 
         self._data[key] = value
