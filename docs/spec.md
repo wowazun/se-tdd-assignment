@@ -26,3 +26,9 @@
 - SIEVE は最初に登録の古い順に走査し、オンのフラグをオフにして通過する。
   最初にオフだったキーを置換し、次回はその次のキーから再開する。
   末尾に達したら最古のキーに戻る。
+
+### 利用方法
+- `from cache_manager import Cache, FIFO, LRU, SIEVE, EvictionAlgorithm` で利用できる。
+- `Cache(capacity, algorithm)` に最大件数を表す正の整数と置換クラスを渡す。
+  容量が 0 以下の場合は `ValueError` を送出する。
+- `put(key, value)` で登録または上書きし、`get(key)` で取得する。

@@ -1,3 +1,5 @@
+import pytest
+
 from cache_manager import FIFO, LRU, SIEVE, Cache, EvictionAlgorithm
 
 
@@ -100,3 +102,9 @@ def test_sieve_update():
     cache.put("c", 3)
     assert cache.get("b") is None
     assert cache.get("a") == 4
+
+
+@pytest.mark.parametrize("capacity", [0, -1])
+def test_nonpositive_capacity(capacity):
+    with pytest.raises(ValueError):
+        Cache(capacity, FIFO)

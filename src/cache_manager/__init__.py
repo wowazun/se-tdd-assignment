@@ -25,7 +25,9 @@ class LRU(EvictionAlgorithm):
 
 
 class Cache:
-    def __init__(self, capacity, algorithm):
+    def __init__(self, capacity: int, algorithm: type[EvictionAlgorithm]):
+        if capacity <= 0:
+            raise ValueError("capacity must be positive")
         self._values = OrderedDict()
         self._capacity = capacity
         self._algorithm = algorithm()
