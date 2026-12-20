@@ -1,4 +1,4 @@
-from cache_manager import FIFO, Cache
+from cache_manager import FIFO, Cache, EvictionAlgorithm
 
 
 def test_empty_cache():
@@ -33,3 +33,16 @@ def test_fifo_update():
     assert cache.get("b") == 2
     cache.put("c", 3)
     assert cache.get("a") is None
+
+
+def test_custom_policy():
+    class NewestFirst(EvictionAlgorithm):
+        def victim(self, entries):
+            return next(reversed(entries))
+
+    cache = Cache(2, NewestFirst)
+    cache.put("a", 1)
+    cache.put("b", 2)
+    cache.put("c", 3)
+    assert cache.get("a") == 1
+    assert cache.get("b") is None
