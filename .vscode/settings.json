@@ -1,0 +1,13 @@
+{
+    "[python]":{
+        "editor.formatOnSave":true,
+        "editor.codeActionsOnSave":{
+            "source.fixAll.ruff":"always",
+            "source.organizeImports.ruff":"always",
+        },
+        "editor.defaultFormatter": "charliermarsh.ruff",
+    },
+    "editor.tabSize": 4,
+    "editor.tabCompletion": "onlySnippets",
+    "python.analysis.typeCheckingMode": "basic",
+}
