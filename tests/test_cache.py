@@ -79,3 +79,14 @@ def test_sieve_read():
     cache.put("e", 5)
     assert cache.get("c") is None
     assert cache.get("a") == 1
+
+
+def test_sieve_full_rotation():
+    cache = Cache(2, SIEVE)
+    cache.put("a", 1)
+    cache.put("b", 2)
+    cache.get("b")
+    cache.get("a")
+    cache.put("c", 3)
+    assert cache.get("a") is None
+    assert cache.get("b") == 2

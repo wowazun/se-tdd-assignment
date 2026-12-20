@@ -55,6 +55,6 @@ class SIEVE(EvictionAlgorithm):
         keys = list(entries)
         while keys[self._hand] in self._visited:
             self._visited.remove(keys[self._hand])
-            self._hand += 1
+            self._hand = (self._hand + 1) % len(keys)
         # Deletion shifts the next candidate into the same position.
         return keys[self._hand]
